@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Ticket {{ ticket["id"] }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('ticket_list') }}">All tickets</a></p>
+<h1>{{ ticket["title"] }}</h1>
+<p>Ticket {{ ticket["id"] }}, reported by {{ ticket["reporter"] }}. Impact {{ ticket["impact"] }},
+  urgency {{ ticket["urgency"] }}, so priority {{ ticket["priority"] }}.</p>
+<p>Status: <strong>{{ ticket["status"] }}</strong>.
+  {% if ticket["status"] == "waiting" %}The clock is stopped until the reporter answers.
+  {% else %}Solve by {{ ticket["due_at"] | moment }}.{% endif %}</p>
+
+<form method="post" action="{{ url_for('change_status', ticket_id=ticket['id']) }}">
+  {% for status in next_status %}<button name="status" value="{{ status }}">Set to {{ status }}</button> {% endfor %}
+</form>
+
+<h2>History</h2>
+<table>
+  {% for line in history %}<tr><td>{{ line["at"] | moment }}</td><td>{{ line["text"] }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>{% block title %}Service desk{% endblock %}</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #222 }
+  a { color: #0b57a4 }
+  table { border-collapse: collapse; width: 100% }
+  th, td { text-align: left; padding: .45rem .8rem .45rem 0; border-bottom: 1px solid #ddd }
+  form.new { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; margin: 1.5rem 0 }
+  label { display: grid; font-size: .85rem }
+  input, select, button { font: inherit; padding: .3rem .5rem }
+  .late { color: #b00020; font-weight: 600 }
+  .done { color: #666 }
+  .message { background: #fff3cd; padding: .5rem .8rem }
+</style>
+{% for message in get_flashed_messages() %}<p class="message">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</html>

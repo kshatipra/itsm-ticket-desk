@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Service desk</h1>
+{% if solved %}<p>{{ in_time }} of {{ solved }} solved tickets were in time.</p>{% endif %}
+
+<form class="new" method="post" action="{{ url_for('open_ticket') }}">
+  <label>What is wrong? <input name="title" required maxlength="200" size="34"></label>
+  <label>Reported by <input name="reporter" required maxlength="100"></label>
+  {% for name, text in [("impact", "People affected"), ("urgency", "Urgency")] %}
+  <label>{{ text }}
+    <select name="{{ name }}">
+      {% for level in levels %}<option {{ "selected" if level == "medium" }}>{{ level }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  <button>Open ticket</button>
+</form>
+
+<table>
+  <tr><th>No.</th><th>Priority</th><th>Problem</th><th>Status</th><th>Solve by</th></tr>
+  {% for ticket in tickets %}
+  <tr class="{{ 'done' if ticket["status"] in ('resolved', 'closed') }}">
+    <td>{{ ticket["id"] }}</td>
+    <td>P{{ ticket["priority"] }}</td>
+    <td><a href="{{ url_for('ticket', ticket_id=ticket["id"]) }}">{{ ticket["title"] }}</a></td>
+    <td>{{ ticket["status"] }}</td>
+    <td class="{{ 'late' if ticket["escalated"] }}">
+      {{ "clock stopped" if ticket["status"] == "waiting" else ticket["due_at"] | moment }}{{ " (escalated)" if ticket["escalated"] }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No tickets yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
